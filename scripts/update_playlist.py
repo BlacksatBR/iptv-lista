@@ -27,10 +27,10 @@ def main() -> None:
     for line in source.splitlines():
         if line.startswith("#EXTINF"):
             channel_count += 1
-            if re.search(r'(?i)group-title\\s*=\\s*"[^"]*"', line):
+            if re.search(r'(?i)group-title\s*=\s*"[^"]*"', line):
                 line = re.sub(
-                    r'(?i)(group-title\\s*=\\s*")[^"]*(")',
-                    rf'\\g<1>{GROUP_NAME}\\g<2>',
+                    r'(?i)(group-title\s*=\s*")[^"]*(")',
+                    rf'\g<1>{GROUP_NAME}\g<2>',
                     line,
                     count=1,
                 )
